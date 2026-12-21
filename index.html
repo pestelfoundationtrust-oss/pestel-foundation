@@ -87,7 +87,7 @@ footer b{font-family:var(--serif)!important;font-weight:500;font-size:18px;lette
 <div class="w">
 <span class="tag">Two Centres of Excellence</span><h2>Our Structure</h2>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-<div class="card"><h3>1. Centre for AI and Geopolitical Studies</h3><p>Our research department, with an <b>AI Division</b> and a <b>Strategic Division</b> .</p><p style="margin-top:14px"><a class="btn" href="#research">Explore the Centre</a></p></div>
+<div class="card"><h3>1. Centre for AI and Geopolitical Studies</h3><p>Our research department, with an <b>AI Division</b> and a <b>Strategic Division</b>.</p><p style="margin-top:14px"><a class="btn" href="#research">Explore the Centre</a></p></div>
 <div class="card"><h3>2. Implementation </h3><p>Education seminars, Plantation drives and Community programmes with last mile connectivity across India.</p><p style="margin-top:14px"><a class="btn" href="#implementation">Explore Grassroots Work</a></p></div>
 </div></div>
 <div class="band"><div class="w" style="padding-block:40px">
@@ -265,7 +265,8 @@ document.querySelectorAll('.mailform').forEach(function(f){
       ok.appendChild(document.createTextNode(', or WhatsApp us on +91-9868497407 / +91-9113305647.'));
     }
     if(location.protocol==='file:'){fail('this page is opened from a local file; online forms work only after the site is uploaded to a web host');sb.disabled=false;return}
-    fetch('https://formsubmit.co/ajax/pestelfoundationtrust@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:fd})
+    var data={};fd.forEach(function(v,k){data[k]=v});if(data.Email)data._replyto=data.Email;
+    fetch('https://formsubmit.co/ajax/pestelfoundationtrust@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
     .then(function(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(x){}return{ok:r.ok,j:j}})})
     .then(function(x){
       var good=x.ok&&x.j.success!=='false'&&x.j.success!==false;
@@ -284,16 +285,17 @@ document.querySelectorAll('.mailform').forEach(function(f){
 })();
 </script>
 <script>
-/* Visitor counter (Home page). Uses the free counterapi.dev service.
+/* Visitor counter (Home page). Uses the free Abacus counter service (abacus.jasoncameron.dev).
    Each browser is counted once (flag kept in localStorage); repeat visits only read the total. */
 (function(){
 var el=document.getElementById('vcount'),NS='pestelfoundationtrust-org',KEY='site-visitors',
-    base='https://api.counterapi.dev/v1/'+NS+'/'+KEY,seen=false;
-try{seen=localStorage.getItem('pfVisited')==='1'}catch(e){}
-fetch(seen?base:base+'/up').then(function(r){return r.json()}).then(function(j){
-  if(j&&typeof j.count==='number'){
-    el.textContent=j.count.toLocaleString('en-IN');
-    if(!seen){try{localStorage.setItem('pfVisited','1')}catch(e){}}
+    base='https://abacus.jasoncameron.dev/',seen=false;
+try{seen=localStorage.getItem('pfVisited2')==='1'}catch(e){}
+function call(op){return fetch(base+op+'/'+NS+'/'+KEY).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+(seen?call('get').catch(function(){return call('hit')}):call('hit')).then(function(j){
+  if(j&&typeof j.value==='number'){
+    el.textContent=j.value.toLocaleString('en-IN');
+    if(!seen){try{localStorage.setItem('pfVisited2','1')}catch(e){}}
   }
 }).catch(function(){});
 })();
